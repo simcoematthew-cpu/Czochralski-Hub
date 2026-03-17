@@ -1,0 +1,39 @@
+# Chihuahuan Agent-Hub - Economic Parameters
+# Energy economics for New Mexico SPP market
+
+solar_generation:
+  name: "Chihuahuan Solar Array"
+  capacity_mw: 500.0  # Oversized 5x compute power
+  location: "Eastern NM"
+  technology: "PV"
+  forecast_provider: "Solcast"  # Placeholder
+
+storage:
+  name: "Chihuahuan Storage"
+  capacity_mwh: 1600.0  # 1.6 GWh long-duration
+  charge_rate_mw: 100.0
+  discharge_rate_mw: 100.0
+  round_trip_efficiency: 0.85
+  technology: "Li-ion"  # Placeholder
+
+spp_market:
+  region: "SPP-SW"
+  node_id: "NM.EASTERN.HUB"
+  real_time_lmp_history_hours: 168  # 7 days
+  day_ahead_forecast_hours: 24
+
+energy_costs:
+  marginal_cost_per_mwh_base: 5.0  # $5/MWh baseline (near-zero)
+  solar_availability_discount: 0.8  # 80% discount during peak solar
+  storage_arbitrage_threshold: 30.0  # $/MWh threshold for discharge
+
+agent_pricing:
+  bid_density_min: 0.0005  # $ per TPS
+  bid_density_max: 0.02   # $ per TPS
+  urgency_premium: 2.0     # 2x premium for urgent requests
+  batch_discount: 0.5      # 50% discount for batch jobs
+
+revenue_targets:
+  daily_revenue_target: 10000.0  # $10,000/day target
+  capacity_utilization_target: 0.85  # 85% utilization target
+  queue_slack: 0.1  # Keep 10% capacity for urgent spikes

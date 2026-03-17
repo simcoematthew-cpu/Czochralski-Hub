@@ -1,0 +1,10 @@
+swarm_size,swarm_type,utility,tps,sram_gb,hourly_value_k
+10,individual,0.06,100000,20.0,0.05
+10,colocated,0.09,100000,20.0,0.05
+10,distributed,0.06,100000,20.0,0.05
+100,individual,1.00,1000000,200.0,0.51
+100,colocated,1.40,1000000,200.0,0.51
+100,distributed,1.00,1000000,200.0,0.51
+1000,individual,15.85,10000000,2000.0,5.08
+1000,colocated,22.19,10000000,2000.0,5.08
+1000,distributed,15.85,10000000,2000.0,5.08

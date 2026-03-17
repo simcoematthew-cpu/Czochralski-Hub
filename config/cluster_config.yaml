@@ -1,0 +1,120 @@
+# Chihuahuan Agent-Hub - Cluster Configuration (REFACTORED)
+# Fixed-Cost Decision Factory for Inference Compute Economics
+
+cluster:
+  name: "Chihuahuan Hub"
+  location: "Eastern New Mexico"
+  facility_type: "Fixed-Cost Decision Factory"
+
+cerebras_cs3:
+  wafer_count: 500
+  power_per_wafer_mw: 0.2  # 200 kW
+  tps_per_wafer: 86_960.0  # ~87k TPS per wafer
+  sram_per_wafer_gb: 44.0   # 44 GB
+
+capacity:
+  # Hardware Throughput Wall (fixed)
+  total_tps: 43_480_000.0  # 43.48M TPS (updated)
+  total_sram_gb: 22_000.0    # 22 TB
+  total_sram_tb: 22.0
+  total_power_mw: 100.0
+
+allocation:
+  max_agents: 1000
+  default_urgent_priority: true
+  queue_timeout_seconds: 300  # 5 minutes
+
+# Inference Economics Parameters
+economics:
+  # Cost Floor (asymptotic)
+  cost_floor_per_million_tokens: 0.0044  # $0.0044 per 1M tokens
+
+  # Investment Structure (3-year)
+  total_investment_3yr_usd: 14_520_000_000.0  # $14.52B
+  non_energy_opex_3yr_usd: 1_550_000_000.0  # $1.55B
+  total_cost_3yr_usd: 16_070_000_000.0  # $16.07B
+  annual_fixed_cost_usd: 5_356_666_667.0  # $5.36B/year
+
+  # Energy Cost
+  energy_cost_per_mwh: 0.0  # Zero marginal energy cost (amortized solar + BESS)
+  solar_capacity_mw: 500.0
+  storage_capacity_mwh: 1_600.0  # 1.6 GWh
+
+  # Jevons Paradox
+  base_demand: 1000.0
+  price_elasticity: 2.0
+  # As price → $0.0044, demand → ∞
+
+  # Scarcity Premium
+  scarcity_premium_multiplier: 1.0
+  demand_pressure_threshold: 0.8
+
+# Swarm Scaling Economics
+swarm_economics:
+  # Synergy Models
+  synergy_models:
+    - sublinear    # Diminishing returns: n^0.8
+    - linear       # Constant marginal: n^1.0
+    - superlinear  # Increasing returns: n^1.2
+    - network      # Metcalfe's law: n^1.5
+    - exponential  # Accelerating: 1 - e^(-n/10)
+
+  # Default Synergy Model
+  default_synergy_model: "superlinear"
+
+  # Co-location Premium (wafer-scale advantages)
+  colocation_premium:
+    wafer_scale: 1.4    # < 1ms latency: 40% premium
+    rack_scale: 1.2       # ~1-10ms: 20% premium
+    pod_scale: 1.1        # ~10-50ms: 10% premium
+    distributed: 1.0        # > 50ms: no premium
+
+  # Value Density Optimization
+  value_density_target: 100.0  # $ per TPS-SRAM unit
+  tokens_per_sram_cycle_target: 1000.0
+
+# Dynamic Priority Quantization (DPQ)
+dynamic_priority_quantization:
+  # Precision Modes
+  modes:
+    fp16:
+      throughput_multiplier: 1.0
+      memory_multiplier: 1.0
+      accuracy_penalty: 0.0
+      bid_density_threshold: 0.01  # $0.01/TPS
+    fp8:
+      throughput_multiplier: 1.5
+      memory_multiplier: 0.6
+      accuracy_penalty: 0.02
+      bid_density_threshold: 0.005  # $0.005/TPS
+    int8:
+      throughput_multiplier: 2.0
+      memory_multiplier: 0.5
+      accuracy_penalty: 0.05
+      bid_density_threshold: 0.002  # $0.002/TPS
+    int4:
+      throughput_multiplier: 4.0
+      memory_multiplier: 0.3
+      accuracy_penalty: 0.15
+      bid_density_threshold: 0.001  # $0.001/TPS
+
+  # Queue Management
+  base_precision: "fp16"
+  queue_pressure_threshold_high: 0.5   # Enable INT8
+  queue_pressure_threshold_critical: 0.8  # Enable INT4
+
+  # Optimization Target
+  maximize_tokens_per_sram_cycle: true
+  accuracy_constraint_min: 0.85  # Minimum 85% accuracy
+
+monitoring:
+  metrics_interval_seconds: 10
+  alert_utilization_threshold: 0.95
+  alert_queue_threshold: 50
+
+  # New metrics for refactored model
+  track_packing_efficiency: true
+  track_inference_density: true
+  track_scarcity_premium: true
+  track_dpq_precision_switches: true
+  track_synergy_coefficients: true

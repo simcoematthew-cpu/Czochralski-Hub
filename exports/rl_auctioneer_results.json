@@ -1,0 +1,9 @@
+{
+  "training_episodes": 2000,
+  "final_rl_avg_reward": 2925.6749613313195,
+  "final_baseline_avg_reward": 2390.1518931213523,
+  "final_rl_avg_revenue": 39839.71897065849,
+  "final_baseline_avg_revenue": 36806.4646631558,
+  "revenue_improvement_pct": 8.241091164995957,
+  "constants_source": "generate_report.py (imported, not duplicated)"
+}

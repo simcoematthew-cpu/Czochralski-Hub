@@ -1,0 +1,5 @@
+scenario,bid_density,queue_pressure,multiplier,precision_mode,allocated_tps,expansion_ratio,profit_per_hour_k
+"Low density, low queue",0.01,0.2,1.0,FP16,40000000.0,1.00,-21.44
+"Low density, medium queue",0.01,0.6,2.0,INT8,40000000.0,1.00,-21.44
+"Medium density, low queue",0.005,0.2,1.0,FP16,40000000.0,1.00,-22.16
+"Medium density, high queue",0.005,1.0,4.0,INT4,40000000.0,1.00,-22.16
